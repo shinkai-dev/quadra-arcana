@@ -298,6 +298,16 @@ h2{font-size:22px;letter-spacing:.12em;color:#e8d6b2;border-left:4px solid var(-
 .card.flipping{animation:flipAnim .42s ease}
 @keyframes placeAnim{from{transform:scale(1.14);filter:brightness(1.5)}to{transform:scale(1)}}
 .card.placed{animation:placeAnim .3s ease}
+/* 回転配置したときは数字プレートが回って収まる様子を見せる（相手の回転も分かるように） */
+@keyframes plaqueSpin1{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
+@keyframes plaqueSpin2{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
+@keyframes plaqueSpin3{from{transform:rotate(-270deg)}to{transform:rotate(0)}}
+.card.placed.rot-anim-1 .plaque{animation:plaqueSpin1 .45s ease}
+.card.placed.rot-anim-2 .plaque{animation:plaqueSpin2 .5s ease}
+.card.placed.rot-anim-3 .plaque{animation:plaqueSpin3 .55s ease}
+@media (prefers-reduced-motion:reduce){
+  .card.placed.rot-anim-1 .plaque,.card.placed.rot-anim-2 .plaque,.card.placed.rot-anim-3 .plaque{animation:none}
+}
 
 .card.card-back{background:
   radial-gradient(circle at 50% 42%, #3d2c15 0%, #241a0e 62%),
@@ -659,7 +669,7 @@ body.on-top .lang-toggle-footer{display:none}
         <span class="seg">
           <button id="rot-off" data-i18n="rotOff">なし</button><button id="rot-on" data-i18n="rotOn">あり</button>
         </span>
-        <span style="color:var(--muted);font-size:12px" data-i18n="rotDesc">ありの場合、置くときにカードを90度単位で回せる</span>
+        <span style="color:var(--muted);font-size:12px" data-i18n="rotDesc">ありの場合、置くときにカードの数字を90度単位で回せる</span>
       </div>
       <div class="toggle-row">
         <span data-i18n="handToggleLabel">手札</span>
@@ -793,7 +803,7 @@ ja:{
   homeTitle:"対戦相手を選ぶ",
   homeLead:"荒廃した街で、旧世界の神話を宿したカードを賭けて戦う者たち。勝てば相手の手札からカードを奪い、次の相手が姿を現す。負ければ、こちらのカードを取られる。賭け方は対戦前に選べる。",
   prepTitle:"対戦準備", rotLabel:"回転配置", rotOff:"なし", rotOn:"あり",
-  rotDesc:"ありの場合、置くときにカードを90度単位で回せる",
+  rotDesc:"ありの場合、置くときにカードの数字を90度単位で回せる",
   handToggleLabel:"手札", handOpen:"オープン", handClosed:"クローズ",
   handDesc:"オープン＝相手の手札が見える／クローズ＝相手の手札は裏向き",
   stakeLabel:"賭け方", stakeOne:"1枚", stakeAll:"全部",
@@ -865,6 +875,9 @@ ja:{
   rematchBtn:"再戦する",
   spoilBody:"{name}に勝った。相手の手札5枚から、奪う1枚を選んでください。",
   declineSpoil:"奪わずに終わる", spoilAriaExtra:"戦利品として奪う",
+  spoilForgotConfirmTitle:"確認",
+  spoilForgotConfirmBody:"カードを選び忘れていませんか？ 奪わずに進んで本当にいいですか？",
+  spoilForgotProceed:"奪わずに進む", spoilBackToChoice:"選び直す",
   spoilGotTitle:"戦利品を手に入れた", spoilGotBody:"<b>{name}</b>を奪った。",
   heldBadge:"奪われた", heldAriaExtra:"あなたから奪われたカード",
   prepHeldNote:"この相手は、あなたから奪ったカードを{n}枚保持している。次の対戦では必ず手札に入るので、勝って取り返そう。",
@@ -893,7 +906,7 @@ ja:{
   rulesBody:`<p><b>盤面と勝敗</b><br>3×3の盤面に交互にカードを置く。四辺の数字（10はA）を隣と比べ、大きい方が相手のカードを自分の色に裏返す。同数では裏返らず、連鎖もしない。9枚置いたら、後手の残り1枚も数えて合計10枚で勝敗を決める。スコアは右上・結果とも「相手 ― あなた」の順で表示する。</p>
    <p><b>先手・後手</b><br>初戦の先手はランダムに決まる。引き分けで再戦すると、先手・後手が入れ替わる。</p>
    <p><b>対戦前の選択（3つ）</b><br>いずれも前回の選択を記憶する。<br>
-   ・回転配置「あり／なし」：ありの場合、置くときに90度単位で回転でき、判定は回転後の辺で行う。相手も回転して配置する。回転するのは左上の数字の配置だけで、カードの絵は回らない。<br>
+   ・回転配置「あり／なし」：ありの場合、置くときにカードの数字を90度単位で回せ、判定は回転後の辺で行う。相手も数字を回して配置する。回転するのは左上の数字の配置だけで、カードの絵は回らない。<br>
    ・手札「オープン／クローズ」：オープンでは相手の手札が見え、クローズでは裏向きになる。自分の手札は常に見える。<br>
    ・賭け方「1枚／全部」：移動するカードの枚数を決める。</p>
    <p><b>戦利品</b><br>賭け方「1枚」では、勝ったら相手の手札5枚すべてから1枚を選んで奪え、負けたらこちらの一番強い1枚を取られる。「全部」では、勝者が相手の手札5枚すべてを獲得し、敗者は自分の手札5枚すべてを失う。引き分けはどちらも移動なしで、先手・後手を入れ替えて再戦できる。投了も敗北として賭け方に従う。負けて奪われたカードはその相手が保持し、次に同じ相手と対戦するとき必ず相手の手札に入る（保持は最大5枚で、5枚なら手札はその5枚になる）。勝って戦利品に選べば取り返せる。選ばなかった分は相手が保持し続けるので、次回も手札に入る。</p>
@@ -920,7 +933,7 @@ en:{
   homeTitle:"Choose an Opponent",
   homeLead:"They stake mythic cards in the ruined city. Win to take a card from your opponent's hand and reveal the next challenger. Lose, and one of yours is taken. Choose the stakes before each match.",
   prepTitle:"Match Setup", rotLabel:"Rotation", rotOff:"Off", rotOn:"On",
-  rotDesc:"When on, you may rotate a card in 90-degree steps as you place it",
+  rotDesc:"When on, you may rotate the card's numbers in 90-degree steps as you place it",
   handToggleLabel:"Hands", handOpen:"Open", handClosed:"Closed",
   handDesc:"Open = opponent's hand is visible / Closed = face down",
   stakeLabel:"Stakes", stakeOne:"One card", stakeAll:"All cards",
@@ -992,6 +1005,9 @@ en:{
   rematchBtn:"Rematch",
   spoilBody:"You beat {name}. Choose one card to take from their hand of 5.",
   declineSpoil:"Finish Without Taking", spoilAriaExtra:"take as spoils",
+  spoilForgotConfirmTitle:"Are You Sure?",
+  spoilForgotConfirmBody:"Did you forget to choose a card? Are you sure you want to continue without taking one?",
+  spoilForgotProceed:"Continue Without Taking", spoilBackToChoice:"Choose Again",
   spoilGotTitle:"Spoils Claimed", spoilGotBody:"You took <b>{name}</b>.",
   heldBadge:"Stolen", heldAriaExtra:"a card stolen from you",
   prepHeldNote:"This opponent is holding {n} card(s) stolen from you. They will be in their hand next match — win to take them back.",
@@ -1020,7 +1036,7 @@ en:{
   rulesBody:`<p><b>Board and winning</b><br>Take turns placing cards on a 3x3 board. Compare the numbers on each side (10 is shown as A) with the adjacent card; the higher number flips the opponent's card to your color. Equal numbers don't flip, and flips don't chain. After 9 placements, the second player's remaining card also counts, for a total of 10. Scores are shown as “Opponent ― You”.</p>
    <p><b>First player</b><br>The first player of the first match is random. After a draw, the rematch swaps the first player.</p>
    <p><b>Three pre-match choices</b><br>Each choice is remembered for next time.<br>
-   ・Rotation “On/Off”: when on, you may rotate a card in 90-degree steps as you place it, and sides are judged after rotation. Your opponent also rotates. Only the number plaque at the top-left rotates; the artwork does not.<br>
+   ・Rotation “On/Off”: when on, you may rotate the card's numbers in 90-degree steps as you place it, and sides are judged after rotation. Your opponent also rotates their numbers. Only the number plaque at the top-left rotates; the artwork does not.<br>
    ・Hands “Open/Closed”: with Open, your opponent's hand is visible; with Closed, it is face down. Your own hand is always visible.<br>
    ・Stakes “One card/All cards”: how many cards change hands.</p>
    <p><b>Spoils</b><br>With “One card” stakes, winning lets you choose one card from your opponent's whole hand of 5, and losing costs you your strongest card. With “All cards”, the winner takes the loser's entire hand of 5. A draw moves no cards, and the rematch swaps the first player. Surrendering counts as a loss under the chosen stakes. Cards taken from you are kept by that opponent and will always be in their hand the next time you face them (up to 5 kept cards; if they keep 5, that is their whole hand). Win and choose one as spoils to take it back; any you don't choose stay with them and return in the next match.</p>
@@ -2088,7 +2104,7 @@ function renderMatch(){
     const row=Math.floor(i/3)+1, col=i%3+1;
     if(cell){
       const visualOwner=(M.flipVisual&&M.flipVisual[i])||cell.owner;
-      d.innerHTML=cardHTML(cell.id,{owner:visualOwner,rot:cell.rot,extra:cell.justPlaced?"placed":"",heldBadge:cell.held?t("heldBadge"):""});
+      d.innerHTML=cardHTML(cell.id,{owner:visualOwner,rot:cell.rot,extra:cell.justPlaced?("placed"+(cell.rot?" rot-anim-"+cell.rot:"")):"",heldBadge:cell.held?t("heldBadge"):""});
       cell.justPlaced=false;
       d.onclick=()=>openCardZoom(cell.id,{owner:cell.owner,rot:cell.rot});
       makeActivatable(d,cardLabel(cell.id,t("boardCellAria",{r:row,c:col,owner:cell.owner==="p"?t("you"):t("opponent")})),
@@ -2245,7 +2261,7 @@ function aiMove(){
     if(h.used)return;
     for(let cell=0;cell<9;cell++){
       if(M.board[cell])continue;
-      const rots=M.rotation?[0,1,2,3]:[0];
+      const rots=M.rotation?[0,1,2,3]:[0]; /* 回転ありなら全AI段階で4方向を候補に含める（弱い段階はランダムの中で、強い段階は評価の中で回転を選ぶ） */
       rots.forEach(rot=>moves.push({hi,cell,rot,
         flips:flipsFor(M.board,cell,h.id,rot,"e").length,
         score:evalMove(M.board,cell,h.id,rot,"e",tier)}));
@@ -2470,6 +2486,14 @@ function showSpoilModal(){
       ()=>chooseSpoil(i));
   });
 }
+/* 戦利品選択では、カードを選ばないまま進もうとしたら選び忘れの確認を挟む（全対戦相手）。
+   カードを選んだ場合は確認しない */
+function confirmForgotSpoil(onProceed){
+  openModal(t("spoilForgotConfirmTitle"),
+    `<p>${esc(t("spoilForgotConfirmBody"))}</p>`,
+    [{label:t("spoilBackToChoice"),primary:true,onClick:()=>showSpoilModal()},
+     {label:t("spoilForgotProceed"),onClick:onProceed}]);
+}
 function chooseSpoil(i){
   const pending=state&&state.pendingSpoils;
   if(!pending||!pending.eHandIds[i])return false;
@@ -2486,8 +2510,13 @@ function chooseSpoil(i){
      {label:t("rematchSame"),onClick:()=>rematch()}]);
   return true;
 }
-function declineSpoil(){
-  if(state&&state.pendingSpoils){state.pendingSpoils=null;saveState();}
+function declineSpoil(confirmed){
+  const pending=state&&state.pendingSpoils;
+  if(!confirmed&&pending){
+    confirmForgotSpoil(()=>declineSpoil(true));
+    return;
+  }
+  if(pending){state.pendingSpoils=null;saveState();}
   renderHome();
 }
 
