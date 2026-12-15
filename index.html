@@ -192,7 +192,7 @@ h2{font-size:22px;letter-spacing:.12em;color:#e8d6b2;border-left:4px solid var(-
 .card.owner-e .inner-frame{border-color:var(--red)}
 .card .plaque{position:absolute;top:3%;left:3%;width:39%;aspect-ratio:1/1;background:rgba(18,14,10,.60);
   -webkit-backdrop-filter:blur(2px) saturate(1.1);backdrop-filter:blur(2px) saturate(1.1);
-  border:1px solid rgba(168,132,47,.75);border-radius:12%;z-index:4;transition:transform .35s}
+  border:1px solid rgba(168,132,47,.75);border-radius:12%;z-index:7;transition:transform .35s}
 .card .plaque span{position:absolute;transform:translate(-50%,-50%);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
   font-weight:700;color:#f0e8d6;line-height:1;font-size:14px;
   text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 7px rgba(0,0,0,.6)}
@@ -437,11 +437,11 @@ body.in-match section{margin-top:0}
 .ehand .card{width:100%}
 .ehand .card.used{opacity:.25;filter:grayscale(.8)}
 
-/* モーダル */
-.modal-back{position:fixed;inset:0;background:rgba(8,6,3,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:14px}
+/* モーダル（上部余白60pxは左上の音声コントロールにカード左上の数字が隠れないため） */
+.modal-back{position:fixed;inset:0;background:rgba(8,6,3,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:60px 14px 14px}
 .modal-back.open{display:flex}
 .modal{background:linear-gradient(#2e2214,#221809);border:2px solid var(--brass);max-width:720px;width:100%;
-  max-height:90dvh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+  max-height:calc(100dvh - 76px);overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .modal h3{margin:0 0 12px;font-size:24px;letter-spacing:.1em;color:#e8d6b2;text-align:center}
 .modal .body{line-height:1.9;font-size:14px;color:var(--ink)}
 .modal .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
@@ -465,14 +465,14 @@ body.in-match section{margin-top:0}
 .cell .card{cursor:zoom-in}
 .ehand .card{cursor:pointer}
 #zoom-back{position:fixed;inset:0;background:rgba(6,4,2,.86);backdrop-filter:blur(3px);
-  display:none;align-items:center;justify-content:center;z-index:100;padding:16px;overflow-y:auto}
+  display:none;align-items:center;justify-content:center;z-index:100;padding:60px 16px 16px;overflow-y:auto}
 #zoom-back.open{display:flex}
 .zoom-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;
-  max-width:min(94vw,560px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:20px 6px 6px;margin:auto;
+  max-width:min(94vw,560px);max-height:calc(100dvh - 76px);overflow-y:auto;padding:20px 6px 6px;margin:auto;
   animation:zoomIn .28s cubic-bezier(.2,1.4,.4,1) both}
 .zoom-card-wrap{position:relative;line-height:0}
 @keyframes zoomIn{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:none}}
-#zoom-card{width:min(330px,80vw,calc((100dvh - 190px)*.75));min-width:min(180px,80vw)}
+#zoom-card{width:min(330px,80vw,calc((100dvh - 234px)*.75));min-width:min(180px,80vw)}
 #zoom-card .card{width:100%}
 .zoom-info{text-align:center;line-height:1.75;font-size:14px;color:var(--ink);
   background:linear-gradient(#2e2214,#221809);border:1px solid var(--brass);padding:10px 22px;min-width:min(330px,80vw)}
