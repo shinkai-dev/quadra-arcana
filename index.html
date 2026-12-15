@@ -23,7 +23,7 @@ body{margin:0;background:
   color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
 h1,h2,h3,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
 button{font:inherit;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:54px 14px 60px;overflow-x:clip}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .kb-focusable{cursor:pointer}
@@ -65,6 +65,18 @@ body.on-top{user-select:none;-webkit-user-select:none}
   padding:4px 9px;font-size:11.5px;line-height:1.3;letter-spacing:.05em;
   min-width:44px;min-height:28px;opacity:.88}
 #lang-toggle-top:hover{opacity:1}
+/* 音声コントロール: 全画面共通で左上に固定（ミュート＋音量バー） */
+#audio-dock{position:fixed;top:8px;left:10px;z-index:105;display:flex;align-items:center;gap:6px;
+  padding:3px 10px 3px 4px;background:rgba(36,27,17,.88);border:1px solid #4a3820;border-radius:999px;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+#audio-dock .mute-toggle{position:relative;background:none;border:0;color:var(--ink);
+  width:34px;height:30px;padding:0;font-size:15px;line-height:1;border-radius:999px}
+#audio-dock .mute-toggle:hover{color:#fff2d8}
+.mute-toggle.muted{opacity:.55}
+.mute-toggle.muted::after{content:"";position:absolute;left:22%;right:22%;top:50%;
+  border-top:2px solid currentColor;transform:rotate(-24deg);pointer-events:none}
+#volume-slider{width:88px;accent-color:var(--gold);cursor:pointer;margin:0}
+@media (max-width:760px){#volume-slider{width:64px}}
 .top-hero{text-align:center;padding:14px 6px 8px;position:relative}
 .top-hero::before{content:"";position:absolute;left:50%;top:0;width:min(760px,92vw);height:340px;
   transform:translateX(-50%);pointer-events:none;
@@ -346,16 +358,16 @@ h2{font-size:22px;letter-spacing:.12em;color:#e8d6b2;border-left:4px solid var(-
 
 /* 対戦: 相手手札=左列 / 盤面=中央 / 自分手札=右列 */
 body.in-match{height:100dvh;overflow:hidden}
-body.in-match .wrap{height:100dvh;padding:8px 12px}
+body.in-match .wrap{height:100dvh;padding:50px 12px 8px}
 body.in-match header,body.in-match footer{display:none}
 body.in-match section{margin-top:0}
 #screen-match.active{height:100%}
-.match-layout{--cardw:clamp(48px,min(calc((100dvh - 293px)/4),calc((100vw - 408px)/4)),116px);
+.match-layout{--cardw:clamp(48px,min(calc((100dvh - 335px)/4),calc((100vw - 408px)/4)),116px);
   --colw:calc(var(--cardw)*2 + 8px);
   display:grid;grid-template-columns:var(--colw) minmax(0,1fr) var(--colw);gap:14px;align-items:stretch;
   max-width:1160px;margin:0 auto;height:100%}
 .board-wrap{display:flex;flex-direction:column;align-items:center;min-height:0}
-.board-wrap .board{width:min(500px,100%,calc((100dvh - 140px)*.74))}
+.board-wrap .board{width:min(500px,100%,calc((100dvh - 182px)*.74))}
 .hand-col{display:flex;flex-direction:column;min-height:0}
 .hand-col{text-align:center}
 /* 左右上部の枠（左=相手キャラ / 右=スコア）を同じ高さにして手札の上端を揃える */
@@ -535,9 +547,9 @@ body.on-top .lang-toggle-footer{display:none}
   .seg{width:148px}
   /* 対戦画面モバイル専用: 縦積み（相手情報＋スコア／相手手札／盤面／自分手札／ボタン）で
      100dvh内に必ず収める。盤面幅は残り高さから逆算するのでアドレスバー伸縮でも破綻しない */
-  body.in-match .wrap{padding:6px 10px}
+  body.in-match .wrap{padding:50px 10px 6px}
   .match-layout{--mcardw:calc((100vw - 44px)/5);
-    --boardw:min(calc(100vw - 20px),calc((100dvh - 168px - (100vw - 44px)*8/15)*.75));
+    --boardw:min(calc(100vw - 20px),calc((100dvh - 212px - (100vw - 44px)*8/15)*.75));
     grid-template-columns:1fr 1fr;gap:6px;align-content:stretch;height:100%;
     grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
     grid-template-areas:"opp score" "ehand ehand" "turn turn" "board board" "phand phand" "tools tools"}
@@ -617,6 +629,11 @@ body.on-top .lang-toggle-footer{display:none}
 </head>
 <body class="loading on-top">
 <div id="loading" role="status" data-i18n="loading">読み込み中…</div>
+<div id="audio-dock">
+  <button type="button" class="mute-toggle" id="mute-toggle" aria-label="音を消す" aria-pressed="false">♪</button>
+  <input type="range" id="volume-slider" min="0" max="100" step="1" value="40"
+    data-i18n-aria="soundVolume" aria-label="音量">
+</div>
 <div class="wrap">
 <header>
   <h1><button type="button" class="shimmer-text header-title" id="header-title" data-i18n-title="headerTitleTitle" data-i18n-aria="headerTitleAria" title="トップページへ戻る" aria-label="QUADRA ARCANA トップページへ戻る">QUADRA ARCANA</button></h1>
@@ -798,6 +815,7 @@ ja:{
   loading:"読み込み中…", subtitle:"クアドラ・アルカナ",
   headerTitleTitle:"トップページへ戻る", headerTitleAria:"QUADRA ARCANA トップページへ戻る",
   navHome:"対戦相手", navCollection:"図鑑・所持", navRules:"ルール", langToggle:"EN",
+  soundMute:"音を消す", soundUnmute:"音を出す", soundVolume:"音量",
   heroKnightAlt:"黒馬に乗る黒騎士", heroDragonAlt:"黒竜",
   topLead:"荒廃した街で、旧世界の神話を宿したカードを賭けて戦う。勝てば相手のカードを奪い、負ければこちらのカードを取られる。全200種を集め、16人の対戦相手を制覇しよう。",
   homeTitle:"対戦相手を選ぶ",
@@ -928,6 +946,7 @@ en:{
   loading:"Loading…", subtitle:"MYTHIC CARD BATTLE",
   headerTitleTitle:"Back to the top page", headerTitleAria:"QUADRA ARCANA — back to the top page",
   navHome:"Opponents", navCollection:"Collection", navRules:"Rules", langToggle:"日本語",
+  soundMute:"Mute sound", soundUnmute:"Unmute sound", soundVolume:"Volume",
   heroKnightAlt:"Black knight on a black horse", heroDragonAlt:"Black dragon",
   topLead:"In a ruined city, battle with cards that carry the myths of the old world. Win and take your opponent's cards; lose and yours are taken. Collect all 200 kinds and conquer 16 opponents.",
   homeTitle:"Choose an Opponent",
@@ -1089,7 +1108,7 @@ function setLang(next){
   if(next!=="ja"&&next!=="en")return;
   lang=next;
   if(state){state.lang=next;saveState();}
-  applyLang();
+  applyLang(); applyMuteUI();
   if(!stateReady||!state)return;
   renderStats();
   const active=document.querySelector("section.active");
@@ -1148,7 +1167,8 @@ let storageWarned=false;
 let loadFailedNoData=false; /* 読み込み失敗時に既存IndexedDBを空データで上書きしない */
 let discardedSavedMatch=false;
 const LS_KEY="quadra-arcana-state-v1";
-function defaultState(){return {init:false,owned:{},unlocked:1,wins:0,losses:0,draws:0,matches:0,rotation:false,openHand:true,stakeAll:false,activeMatch:null,pendingResolution:null,pendingSpoils:null,savedDeck:null,cheatUsed:false,lang:null,heldByOpponent:Array.from({length:16},()=>[]),_seq:0,_savedAt:0};}
+const DEFAULT_VOLUME=0.4; /* 新規・音量未保存時の初期音量 */
+function defaultState(){return {init:false,owned:{},unlocked:1,wins:0,losses:0,draws:0,matches:0,rotation:false,openHand:true,stakeAll:false,activeMatch:null,pendingResolution:null,pendingSpoils:null,savedDeck:null,cheatUsed:false,lang:null,muted:false,volume:DEFAULT_VOLUME,heldByOpponent:Array.from({length:16},()=>[]),_seq:0,_savedAt:0};}
 function showStorageWarning(msg){
   if(storageWarned)return; storageWarned=true;
   const el=document.getElementById("storage-warning");
@@ -1289,6 +1309,8 @@ function normalizeState(raw){
   st.stakeAll=raw.stakeAll===true;
   st.cheatUsed=raw.cheatUsed===true;
   st.lang=(raw.lang==="ja"||raw.lang==="en")?raw.lang:null;
+  st.muted=raw.muted===true;
+  st.volume=Number.isFinite(raw.volume)?Math.min(1,Math.max(0,raw.volume)):DEFAULT_VOLUME;
   st.savedDeck=normSavedDeck(raw.savedDeck,st.owned);
   st.heldByOpponent=normHeldByOpponent(raw.heldByOpponent);
   st._seq=normCount(raw._seq);
@@ -1449,6 +1471,463 @@ function drawStarterPack(){
   return shuffle(got);
 }
 function needsRefill(){return !!(state&&state.init&&totalOwned()<=5);}
+/* ---------- 音楽・効果音（WebAudio合成、外部音声ファイルなし） ----------
+   基本BGM: 低弦の持続音＋オルガン／聖歌隊風パッド＋鐘の荘厳なループ
+   （ニ短調・63BPM・8小節）。
+   戦闘BGM: 低弦の刻み＋ティンパニ風の打撃＋金管風フレーズの重厚なループ
+   （ニ短調・112BPM・8小節）。いずれも完全オリジナル曲。
+   自動再生制限のため、最初のユーザー操作で AudioContext を開始する。 */
+const AudioEngine={
+  ctx:null,master:null,bgmGain:null,sfxGain:null,noiseBuf:null,
+  desiredTrack:"basic",currentTrack:null,bus:null,step:0,nextStepTime:0,
+  timer:null,scheduledSteps:0,unlocked:false,
+};
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function audioMuted(){return !!(state&&state.muted);}
+function audioVolume(){return state&&Number.isFinite(state.volume)?Math.min(1,Math.max(0,state.volume)):DEFAULT_VOLUME;}
+function masterGainValue(){return audioMuted()?0:audioVolume();}
+function ensureAudio(){
+  if(AudioEngine.ctx)return AudioEngine.ctx;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  const ctx=new AC();
+  AudioEngine.ctx=ctx;
+  const comp=ctx.createDynamicsCompressor();
+  comp.threshold.value=-18; comp.knee.value=24; comp.ratio.value=8;
+  comp.attack.value=0.003; comp.release.value=0.24;
+  comp.connect(ctx.destination);
+  AudioEngine.master=ctx.createGain();
+  AudioEngine.master.gain.value=masterGainValue();
+  AudioEngine.master.connect(comp);
+  AudioEngine.bgmGain=ctx.createGain(); AudioEngine.bgmGain.gain.value=0.42;
+  AudioEngine.bgmGain.connect(AudioEngine.master);
+  AudioEngine.sfxGain=ctx.createGain(); AudioEngine.sfxGain.gain.value=0.9;
+  AudioEngine.sfxGain.connect(AudioEngine.master);
+  const len=ctx.sampleRate;
+  AudioEngine.noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+  const d=AudioEngine.noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  return ctx;
+}
+function beginAudio(){
+  if(AudioEngine.unlocked)return;
+  AudioEngine.unlocked=true;
+  startBgmTrack(AudioEngine.desiredTrack,true);
+  if(!AudioEngine.timer)AudioEngine.timer=setInterval(bgmSchedulerTick,90);
+}
+function unlockAudio(){
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  if(ctx.state==="running"){beginAudio();return;}
+  if(ctx.state==="suspended"||ctx.state==="interrupted"){
+    const p=ctx.resume();
+    if(p&&p.then)p.then(()=>{if(ctx.state==="running")beginAudio();}).catch(()=>{});
+    /* resume が非同期に効く環境向けに、少し待ってからも確認する */
+    setTimeout(()=>{if(ctx.state==="running")beginAudio();},60);
+  }
+}
+/* ページを開いた時点で自動再生が許可されている環境では、そのまま鳴らし始める。
+   許可されていない場合は最初の操作（タップ・クリック・キー）で開始する。 */
+function tryAutoplayAudio(){
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  if(ctx.state==="running"){beginAudio();return;}
+  const p=ctx.resume();
+  if(p&&p.then)p.then(()=>{if(ctx.state==="running")beginAudio();}).catch(()=>{});
+}
+/* 画面遷移でBGMを切り替える（未開始なら希望だけ記録し、開始時にその曲から） */
+function setBgm(track){
+  AudioEngine.desiredTrack=track;
+  if(AudioEngine.unlocked&&AudioEngine.currentTrack!==track)startBgmTrack(track,false);
+}
+function startBgmTrack(track,immediate){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const now=ctx.currentTime;
+  const oldBus=AudioEngine.bus;
+  if(oldBus){
+    try{
+      oldBus.gain.cancelScheduledValues(now);
+      oldBus.gain.setValueAtTime(oldBus.gain.value,now);
+      oldBus.gain.linearRampToValueAtTime(0,now+0.6);
+      setTimeout(()=>{try{oldBus.disconnect();}catch(e){}},900);
+    }catch(e){}
+  }
+  const bus=ctx.createGain();
+  const level=track==="basic"?1.1:1; /* 基本BGMは持続音中心で小さく聞こえるので少し持ち上げる */
+  bus.gain.setValueAtTime(immediate?level:0,now);
+  if(!immediate)bus.gain.linearRampToValueAtTime(level,now+0.7);
+  bus.connect(AudioEngine.bgmGain);
+  AudioEngine.bus=bus;
+  AudioEngine.currentTrack=track;
+  AudioEngine.step=0;
+  AudioEngine.nextStepTime=now+0.06;
+  bgmSchedulerTick();
+}
+/* --- 楽器 --- */
+function pianoNote(dest,midi,t,vel,dur){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+0.008);
+  g.gain.exponentialRampToValueAtTime(Math.max(vel*0.25,0.0008),t+dur*0.45);
+  g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+  const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=2600; f.Q.value=0.4;
+  const o1=ctx.createOscillator(); o1.type="triangle"; o1.frequency.value=mtof(midi);
+  const o2=ctx.createOscillator(); o2.type="sine"; o2.frequency.value=mtof(midi+12);
+  const g2=ctx.createGain(); g2.gain.value=0.35;
+  o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(dest);
+  o1.start(t); o2.start(t); o1.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+}
+function padChord(dest,midis,t,dur,vel){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1100; f.Q.value=0.3;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+dur*0.35);
+  g.gain.setValueAtTime(vel,t+dur*0.75);
+  g.gain.linearRampToValueAtTime(0,t+dur);
+  f.connect(g); g.connect(dest);
+  midis.forEach(m=>{
+    [-6,6].forEach(cents=>{
+      const o=ctx.createOscillator(); o.type="sawtooth";
+      o.frequency.value=mtof(m); o.detune.value=cents;
+      const og=ctx.createGain(); og.gain.value=1/(midis.length*2);
+      o.connect(og); og.connect(f); o.start(t); o.stop(t+dur+0.05);
+    });
+  });
+}
+function bassNote(dest,midi,t,vel,dur){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+0.015);
+  g.gain.exponentialRampToValueAtTime(Math.max(vel*0.4,0.001),t+dur*0.7);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  const o=ctx.createOscillator(); o.type="triangle"; o.frequency.value=mtof(midi);
+  const o2=ctx.createOscillator(); o2.type="sine"; o2.frequency.value=mtof(midi-12);
+  const g2=ctx.createGain(); g2.gain.value=0.5;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+  o.start(t); o2.start(t); o.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+}
+function vibeNote(dest,midi,t,vel,dur){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+  const o=ctx.createOscillator(); o.type="sine"; o.frequency.value=mtof(midi);
+  const o2=ctx.createOscillator(); o2.type="sine"; o2.frequency.value=mtof(midi)*4;
+  const g2=ctx.createGain(); g2.gain.value=0.12;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+  o.start(t); o2.start(t); o.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+}
+function noiseHit(dest,t,vel,dur,filterType,freq,q){
+  const ctx=AudioEngine.ctx; if(!ctx||!AudioEngine.noiseBuf)return;
+  const src=ctx.createBufferSource(); src.buffer=AudioEngine.noiseBuf;
+  src.loop=true; src.playbackRate.value=0.9+Math.random()*0.2;
+  const f=ctx.createBiquadFilter(); f.type=filterType; f.frequency.value=freq; f.Q.value=q||0.7;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+Math.min(0.02,dur*0.3));
+  g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+  src.connect(f); f.connect(g); g.connect(dest);
+  src.start(t,Math.random()*0.5); src.stop(t+dur+0.05);
+}
+function kickHit(dest,t,vel){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const o=ctx.createOscillator(); o.type="sine";
+  o.frequency.setValueAtTime(120,t);
+  o.frequency.exponentialRampToValueAtTime(48,t+0.12);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(vel,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.2);
+}
+/* 低弦（コントラバス／チェロ風）: ノコギリ波を低く丸め、サブの正弦波で厚みを足す。
+   attack を長くすれば持続音、短くすれば刻みになる */
+function lowString(dest,midi,t,vel,dur,attack){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const a=attack==null?0.35:attack;
+  const f=ctx.createBiquadFilter(); f.type="lowpass";
+  f.frequency.setValueAtTime(a>0.1?420:900,t);
+  f.frequency.linearRampToValueAtTime(520,t+dur);
+  f.Q.value=0.4;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+a);
+  g.gain.setValueAtTime(vel,t+Math.max(a,dur*0.72));
+  g.gain.linearRampToValueAtTime(0.0008,t+dur);
+  f.connect(g); g.connect(dest);
+  [-5,5].forEach(cents=>{
+    const o=ctx.createOscillator(); o.type="sawtooth";
+    o.frequency.value=mtof(midi); o.detune.value=cents;
+    const og=ctx.createGain(); og.gain.value=0.5;
+    o.connect(og); og.connect(f); o.start(t); o.stop(t+dur+0.05);
+  });
+  const sub=ctx.createOscillator(); sub.type="sine";
+  sub.frequency.value=mtof(midi-12);
+  const sg=ctx.createGain(); sg.gain.value=0.55;
+  sub.connect(sg); sg.connect(g); sub.start(t); sub.stop(t+dur+0.05);
+}
+/* オルガン／聖歌隊風パッド: 倍音を重ねた持続和音をゆっくり立ち上げる */
+function organChord(dest,midis,t,dur,vel){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1500; f.Q.value=0.3;
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+dur*0.3);
+  g.gain.setValueAtTime(vel,t+dur*0.78);
+  g.gain.linearRampToValueAtTime(0,t+dur);
+  f.connect(g); g.connect(dest);
+  midis.forEach(m=>{
+    [[0,1,"triangle"],[12,0.38,"sine"],[19,0.16,"sine"],[24,0.10,"sine"]].forEach(([semi,amp,type])=>{
+      const o=ctx.createOscillator(); o.type=type;
+      o.frequency.value=mtof(m+semi);
+      const og=ctx.createGain(); og.gain.value=amp/midis.length;
+      o.connect(og); og.connect(f); o.start(t); o.stop(t+dur+0.05);
+    });
+    /* 聖歌隊らしい揺らぎ: わずかにデチューンした鋸波を薄く混ぜる */
+    const o=ctx.createOscillator(); o.type="sawtooth";
+    o.frequency.value=mtof(m); o.detune.value=7;
+    const og=ctx.createGain(); og.gain.value=0.16/midis.length;
+    o.connect(og); og.connect(f); o.start(t); o.stop(t+dur+0.05);
+  });
+}
+/* 鐘: 非整数倍音を重ねて長く減衰させる */
+function bellNote(dest,midi,t,vel,dur){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const g=ctx.createGain(); g.gain.value=1; g.connect(dest);
+  [[1,1,1],[2.02,0.55,0.62],[2.74,0.34,0.42],[3.76,0.20,0.28],[5.40,0.10,0.16]].forEach(([ratio,amp,decay])=>{
+    const o=ctx.createOscillator(); o.type="sine";
+    o.frequency.value=mtof(midi)*ratio;
+    const og=ctx.createGain();
+    og.gain.setValueAtTime(0,t);
+    og.gain.linearRampToValueAtTime(vel*amp,t+0.006);
+    og.gain.exponentialRampToValueAtTime(0.0008,t+dur*decay);
+    o.connect(og); og.connect(g); o.start(t); o.stop(t+dur*decay+0.05);
+  });
+}
+/* 金管風: 鋸波のローパスを開閉して短く鳴らす */
+function brassNote(dest,midi,t,vel,dur){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const f=ctx.createBiquadFilter(); f.type="lowpass"; f.Q.value=0.8;
+  f.frequency.setValueAtTime(650,t);
+  f.frequency.linearRampToValueAtTime(2300,t+Math.min(0.09,dur*0.35));
+  f.frequency.linearRampToValueAtTime(900,t+dur);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vel,t+0.045);
+  g.gain.setValueAtTime(vel*0.85,t+dur*0.65);
+  g.gain.linearRampToValueAtTime(0.0008,t+dur);
+  f.connect(g); g.connect(dest);
+  [-4,4].forEach(cents=>{
+    const o=ctx.createOscillator(); o.type="sawtooth";
+    o.frequency.value=mtof(midi); o.detune.value=cents;
+    const og=ctx.createGain(); og.gain.value=0.5;
+    o.connect(og); og.connect(f); o.start(t); o.stop(t+dur+0.05);
+  });
+}
+/* ティンパニ／太鼓風: 低いピッチの落下＋皮のノイズ */
+function timpaniHit(dest,t,vel){
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  const o=ctx.createOscillator(); o.type="sine";
+  o.frequency.setValueAtTime(104,t);
+  o.frequency.exponentialRampToValueAtTime(46,t+0.34);
+  const g=ctx.createGain();
+  g.gain.setValueAtTime(vel,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(vel*0.32,0.001),t+0.20);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.55);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.6);
+  noiseHit(dest,t,vel*0.32,0.14,"lowpass",620,0.6);
+}
+/* --- 曲データ（8小節ループ、1小節=8ステップの8分音符） --- */
+const BGM_BASIC={bpm:63,swing:false,bars:[
+  {root:38,pad:[50,53,57,62]},
+  {root:46,pad:[50,53,58,62]},
+  {root:43,pad:[50,55,58,62]},
+  {root:45,pad:[49,52,57,61]},
+  {root:38,pad:[50,53,57,62]},
+  {root:46,pad:[50,53,58,62]},
+  {root:43,pad:[50,55,58,62]},
+  {root:45,pad:[49,52,57,61]},
+],bells:[[0,0,62],[1,4,65],[2,0,58],[3,4,61],[4,0,69],[5,4,65],[6,0,62],[7,4,57]]};
+const BGM_BATTLE={bpm:112,swing:false,bars:[
+  {root:38,pad:[50,53,57],brass:[62,65,69]},
+  {root:38,pad:[50,53,57],brass:[62,65,69]},
+  {root:46,pad:[50,53,58],brass:[62,65,70]},
+  {root:43,pad:[50,55,58],brass:[62,67,70]},
+  {root:38,pad:[50,53,57],brass:[62,65,69]},
+  {root:46,pad:[50,53,58],brass:[62,65,70]},
+  {root:45,pad:[49,52,57],brass:[61,64,69]},
+  {root:45,pad:[49,52,57],brass:[61,64,69]},
+],melody:[[0,0,74,3],[0,4,69,2],[0,6,65,2],[2,0,70,3],[2,4,74,2],[2,6,70,2],
+  [4,0,74,3],[4,4,72,2],[4,6,69,2],[6,0,73,3],[6,4,69,2],[6,6,61,2]]};
+function bgmStepDur(track,step){
+  return (60/track.bpm)/2; /* 1ステップ=8分音符 */
+}
+function scheduleBgmStep(trackName,step,t){
+  const dest=AudioEngine.bus; if(!dest)return;
+  const track=trackName==="battle"?BGM_BATTLE:BGM_BASIC;
+  const bar=Math.floor(step/8)%8, s=step%8, chord=track.bars[bar];
+  const beat=60/track.bpm;
+  if(trackName==="basic"){
+    if(s===0){
+      /* 低弦の根音＋五度を持続させ、オルガン／聖歌隊の和音を厚く重ねる */
+      lowString(dest,chord.root,t,0.11,beat*4.25,0.55);
+      lowString(dest,chord.root+7,t,0.055,beat*4.25,0.7);
+      organChord(dest,chord.pad,t,beat*4.25,0.075);
+      padChord(dest,chord.pad.map(m=>m+12),t,beat*4.25,0.02);
+      bassNote(dest,chord.root-12,t,0.06,beat*3.6);
+    }
+    if(s===4)lowString(dest,chord.root+12,t,0.04,beat*2.1,0.5); /* 中盤で低弦がうねる */
+    track.bells.forEach(([b,bs,midi])=>{
+      if(b===bar&&bs===s)bellNote(dest,midi,t,0.06,3.4);
+    });
+  }else{
+    if(s===0){
+      organChord(dest,chord.pad,t,beat*4.1,0.08); /* 聖歌隊の持続で下地を固める */
+      timpaniHit(dest,t,0.26);
+    }
+    if(s===4)timpaniHit(dest,t,0.20);
+    if(s===7)timpaniHit(dest,t,0.13); /* 次小節への布石 */
+    /* 低弦の刻み（オスティナート）: 根音中心にオクターブと五度を交える */
+    const ost=[0,0,12,0,0,7,12,7];
+    lowString(dest,chord.root+ost[s],t,s%2?0.15:0.19,beat*0.52,0.018);
+    if(s===0||s===3||s===6)
+      chord.brass.forEach(m=>brassNote(dest,m,t,s===0?0.06:0.07,beat*0.72)); /* 金管の短い和音 */
+    track.melody.forEach(([b,ms,midi,len])=>{
+      if(b===bar&&ms===s)brassNote(dest,midi,t,0.11,len*(beat/2)+0.12);
+    });
+  }
+  AudioEngine.scheduledSteps++;
+}
+function bgmSchedulerTick(){
+  const ctx=AudioEngine.ctx;
+  if(!ctx||!AudioEngine.unlocked||!AudioEngine.currentTrack)return;
+  if(ctx.state!=="running")return;
+  /* 長時間の停止（タブ非表示等）で過去に溜まった分は捨てて現在から再開 */
+  if(AudioEngine.nextStepTime<ctx.currentTime-0.25)AudioEngine.nextStepTime=ctx.currentTime+0.06;
+  const track=AudioEngine.currentTrack==="battle"?BGM_BATTLE:BGM_BASIC;
+  while(AudioEngine.nextStepTime<ctx.currentTime+0.28){
+    scheduleBgmStep(AudioEngine.currentTrack,AudioEngine.step,AudioEngine.nextStepTime);
+    AudioEngine.nextStepTime+=bgmStepDur(track,AudioEngine.step);
+    AudioEngine.step=(AudioEngine.step+1)%64;
+  }
+}
+/* --- 効果音 --- */
+function sfxReady(){return !!(AudioEngine.ctx&&AudioEngine.sfxGain);}
+function sfxPlace(){
+  if(!sfxReady())return;
+  const ctx=AudioEngine.ctx,t=ctx.currentTime+0.001,dest=AudioEngine.sfxGain;
+  noiseHit(dest,t,0.20,0.10,"lowpass",900,0.7);
+  kickHit(dest,t,0.16);
+}
+function sfxFlip(n){
+  if(!sfxReady()||!n)return;
+  const ctx=AudioEngine.ctx,t0=ctx.currentTime+0.02,dest=AudioEngine.sfxGain;
+  const scale=[74,77,81,84];
+  for(let i=0;i<Math.min(n,4);i++){
+    const t=t0+i*0.07;
+    noiseHit(dest,t,0.13,0.16,"bandpass",1400+i*500,1.1); /* めくる音 */
+    vibeNote(dest,scale[i],t+0.03,0.11,0.55); /* きらめき */
+  }
+}
+function sfxSelect(){
+  if(!sfxReady())return;
+  vibeNote(AudioEngine.sfxGain,81,AudioEngine.ctx.currentTime+0.001,0.07,0.22);
+}
+function sfxRotate(){
+  if(!sfxReady())return;
+  const t=AudioEngine.ctx.currentTime+0.001;
+  noiseHit(AudioEngine.sfxGain,t,0.07,0.12,"bandpass",2200,1.4);
+  vibeNote(AudioEngine.sfxGain,77,t+0.04,0.06,0.25);
+}
+function sfxDraw(){
+  if(!sfxReady())return;
+  const t=AudioEngine.ctx.currentTime+0.001;
+  [69,74,77].forEach((m,i)=>vibeNote(AudioEngine.sfxGain,m,t+i*0.07,0.09,0.5));
+}
+function sfxButton(){
+  if(!sfxReady())return;
+  vibeNote(AudioEngine.sfxGain,76,AudioEngine.ctx.currentTime+0.001,0.035,0.14);
+}
+function sfxJingle(kind){
+  if(!sfxReady())return;
+  const dest=AudioEngine.sfxGain,t=AudioEngine.ctx.currentTime+0.02;
+  if(kind==="win"){
+    [62,66,69,74].forEach((m,i)=>pianoNote(dest,m,t+i*0.13,0.16,1.1));
+    [62,66,69,74].forEach(m=>pianoNote(dest,m,t+0.56,0.13,1.6));
+    vibeNote(dest,86,t+0.56,0.08,1.2);
+  }else if(kind==="lose"){
+    [62,60,57,53].forEach((m,i)=>pianoNote(dest,m,t+i*0.17,0.15,1.2));
+    bassNote(dest,38,t+0.68,0.20,1.4);
+  }else{
+    [65,65].forEach((m,i)=>pianoNote(dest,m,t+i*0.22,0.13,0.9));
+  }
+}
+/* --- ミュート --- */
+function applyMuteUI(){
+  const muted=audioMuted();
+  document.querySelectorAll(".mute-toggle").forEach(el=>{
+    el.classList.toggle("muted",muted);
+    el.setAttribute("aria-pressed",muted?"true":"false");
+    el.setAttribute("aria-label",t(muted?"soundUnmute":"soundMute"));
+  });
+  const slider=document.getElementById("volume-slider");
+  if(slider){
+    const v=Math.round(audioVolume()*100);
+    if(Number(slider.value)!==v)slider.value=String(v);
+    slider.setAttribute("aria-label",t("soundVolume"));
+    slider.setAttribute("aria-valuetext",v+"%");
+  }
+}
+function applyMuteGain(){
+  const ctx=AudioEngine.ctx;
+  if(ctx&&AudioEngine.master){
+    const now=ctx.currentTime;
+    AudioEngine.master.gain.cancelScheduledValues(now);
+    AudioEngine.master.gain.setValueAtTime(AudioEngine.master.gain.value,now);
+    AudioEngine.master.gain.linearRampToValueAtTime(masterGainValue(),now+0.12);
+  }
+  applyMuteUI();
+}
+let volumeSaveTimer=null;
+function setVolume(v,saveNow){
+  if(!state)return;
+  state.volume=Math.min(1,Math.max(0,v));
+  applyMuteGain();
+  if(saveNow){saveState();return;}
+  if(volumeSaveTimer)clearTimeout(volumeSaveTimer);
+  volumeSaveTimer=setTimeout(()=>{volumeSaveTimer=null;saveState();},250);
+}
+function toggleMute(){
+  unlockAudio();
+  if(!state)return;
+  state.muted=!state.muted;
+  saveState();
+  applyMuteGain();
+  if(!state.muted)sfxSelect();
+}
+/* 最初の操作で開始し、以後もジェスチャのたびに resume を試みる（iOS対策） */
+document.addEventListener("pointerdown",e=>{
+  unlockAudio();
+  const btn=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(btn&&!btn.disabled&&!btn.classList.contains("mute-toggle"))sfxButton();
+},{passive:true});
+document.addEventListener("keydown",()=>{unlockAudio();});
+document.addEventListener("touchstart",()=>{unlockAudio();},{passive:true});
+document.addEventListener("mousedown",()=>{unlockAudio();},{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  const ctx=AudioEngine.ctx; if(!ctx)return;
+  if(document.hidden){
+    if(ctx.state==="running"){const p=ctx.suspend(); if(p&&p.catch)p.catch(()=>{});}
+  }else if(AudioEngine.unlocked){
+    const p=ctx.resume(); if(p&&p.catch)p.catch(()=>{});
+    setTimeout(bgmSchedulerTick,60);
+  }
+});
+window.__qaAudio=AudioEngine; /* 検証用に状態を公開（曲名・スケジュール数等） */
+
 let cheatCount=0; /* 裏技コマンド「0」連続入力のカウント */
 let cheatTapCount=0, cheatTapLast=0; /* 裏技コマンド（トップ画面6回タップ）のカウント */
 function showScreen(name){
@@ -1471,6 +1950,7 @@ function showScreen(name){
   const ae=document.activeElement;
   if(ae&&($("modal-back").contains(ae)||$("zoom-back").contains(ae)))ae.blur();
   if(name!=="match")window.scrollTo({top:0});
+  setBgm(name==="match"&&!(typeof M!=="undefined"&&M&&M.over)?"battle":"basic");
 }
 function renderStats(){
   if(!state)return;
@@ -2127,7 +2607,7 @@ function renderMatch(){
     const act=()=>{
       if(h.used||M.over||M.turn!=="p"||M.busy){openCardZoom(h.id,{owner:"p"});return;}
       if(M.selected===i){openCardZoom(h.id,{owner:"p",rot:M.rotation?M.rot:0});return;}
-      M.selected=i;M.rot=0;renderMatch();
+      M.selected=i;M.rot=0;sfxSelect();renderMatch();
       const cell=$("board").querySelector(".cell.playable");
       if(cell&&cell.focus)cell.focus({preventScroll:true});
     };
@@ -2191,6 +2671,8 @@ function applyMove(idx,handIdx,owner,rot){
     persistMatch();
   }
   renderMatch();
+  sfxPlace();
+  if(flips.length)setTimeout(()=>sfxFlip(flips.length),130);
   flips.forEach(fi=>{
     const cellEl=$("board").children[fi];
     const cardEl=cellEl&&cellEl.querySelector(".card");
@@ -2287,6 +2769,7 @@ function aiMove(){
 function matchDraw(){
   if(!stateReady||overlayOpen()||!M||M.turn!=="p"||M.over||M.drawsLeft<=0||M.busy)return;
   M.drawsLeft--;
+  sfxDraw();
   const id=drawRescueOne(); addCard(id); persistMatch(); renderStats();
   const c=CARD_BY_ID[id];
   const swapCells=M.pHand.map((h,i)=>h.used?"":`<div data-swap="${i}">${cardHTML(h.id,{owner:"p"})}</div>`).join("");
@@ -2363,6 +2846,8 @@ function presentEnd(){
   else if(s.p>s.e)showBanner("WIN",scoreTxt,"banner-win",2100);
   else if(s.p<s.e)showBanner("LOSE",scoreTxt,"banner-lose",2100);
   else showBanner("DRAW",scoreTxt,"banner-draw",2100);
+  sfxJingle(surrender||s.p<s.e?"lose":s.p>s.e?"win":"draw");
+  setBgm("basic"); /* 決着後は基本BGMへ戻す */
   setTimeout(()=>{
     /* バナー中に開いたモーダル（ルール等）を結果モーダルで上書きしない */
     if(overlayOpen()){if(M)M.endResolutionPending=true;return;}
@@ -2656,6 +3141,23 @@ $("storage-warning-close").onclick=()=>$("storage-warning").classList.remove("sh
 document.querySelectorAll(".lang-toggle").forEach(el=>{
   el.onclick=()=>{if(!stateReady||overlayOpen())return;setLang(lang==="ja"?"en":"ja");};
 });
+document.querySelectorAll(".mute-toggle").forEach(el=>{
+  el.onclick=()=>{if(!stateReady)return;toggleMute();};
+});
+(function(){
+  const slider=document.getElementById("volume-slider");
+  if(!slider)return;
+  slider.addEventListener("input",()=>{
+    unlockAudio();
+    if(!stateReady||!state)return;
+    setVolume(Number(slider.value)/100,false);
+  });
+  slider.addEventListener("change",()=>{
+    if(!stateReady||!state)return;
+    setVolume(Number(slider.value)/100,true);
+    if(!audioMuted()&&audioVolume()>0)sfxSelect();
+  });
+})();
 function showRules(){
   if(!stateReady||overlayOpen())return;
   openModal(t("rulesTitle"),t("rulesBody"),null,{dismissible:true});
@@ -2666,8 +3168,8 @@ $("nav-reset").onclick=()=>{
   openModal(t("resetTitle"),t("resetBody"),
     [{label:t("cancel")},{label:t("erase"),primary:true,onClick:async()=>{
       M=null; clearAITimer(); aiPending=false;
-      const keepLang=state.lang; /* 言語設定はリセットで消さない */
-      state=defaultState(); state.lang=keepLang; await saveState(); renderTop();
+      const keepLang=state.lang, keepMuted=state.muted, keepVolume=state.volume; /* 言語・音量設定はリセットで消さない */
+      state=defaultState(); state.lang=keepLang; state.muted=keepMuted; state.volume=keepVolume; await saveState(); applyMuteGain(); renderTop();
     }}]);
 };
 $("rot-on").onclick=()=>{if(!stateReady||!state||overlayOpen())return;state.rotation=true;saveState();renderPrep();};
@@ -2681,7 +3183,7 @@ $("deck-strong").onclick=()=>{if(!stateReady||!state||overlayOpen())return;deck=
 $("deck-clear").onclick=()=>{if(!stateReady||!state||overlayOpen())return;deck=[null,null,null,null,null];persistDeck();renderPrep();};
 $("prep-start-top").onclick=()=>{if(!stateReady||overlayOpen())return;if(deckCount()===5){persistDeck();startMatch(prepOpp,deck.slice());}};
 $("btn-draw").onclick=matchDraw;
-$("btn-rotate").onclick=()=>{if(M&&!M.busy&&!M.over&&M.selected>=0){M.rot=(M.rot+1)%4;renderMatch();}};
+$("btn-rotate").onclick=()=>{if(M&&!M.busy&&!M.over&&M.selected>=0){M.rot=(M.rot+1)%4;sfxRotate();renderMatch();}};
 $("btn-quit").onclick=()=>{
   if(!stateReady||overlayOpen()||!M||M.over||M.busy||M.resolving)return;
   openModal(t("quitTitle"),M.stakeAll?t("quitBodyAll"):t("quitBodyOne"),
@@ -2737,7 +3239,8 @@ $("btn-quit").onclick=()=>{
     showStorageWarning(t("warnLoadFail"));
   }
   if(state&&state.lang)lang=state.lang; /* 保存済みの言語設定を優先 */
-  applyLang();
+  applyLang(); applyMuteUI(); /* 保存済みのミュート・音量設定をコントロールへ反映 */
+  tryAutoplayAudio(); /* 自動再生が許可されていればトップ表示時点で鳴らす */
   stateReady=true;
   document.body.classList.remove("loading");
   if(!restorePendingSpoils()&&!restorePendingResolution()&&!restoreMatch())renderTop();
