@@ -29,7 +29,7 @@ You start with 15 cards (Lv1 ×10, Lv2 ×3, Lv3 ×2). If your collection ever dr
 
 ## Running locally
 
-The game is a single self-contained `index.html` (all artwork is embedded). Just open it in a browser — no build step or web server required.
+The game is a single self-contained `index.html` (all artwork is embedded). Just open it in a browser — no build step or web server required. When publishing, place `og.png` (the OGP thumbnail referenced by the meta tags) in the repository root, next to `index.html`.
 
 ## Tech notes
 
