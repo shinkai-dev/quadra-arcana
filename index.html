@@ -200,6 +200,8 @@ h2{font-size:22px;letter-spacing:.12em;color:#e8d6b2;border-left:4px solid var(-
   border:1px solid var(--brass2);border-radius:999px;padding:1px 8px;font-size:12px}
 .card .sel-badge{position:absolute;bottom:21%;right:3%;z-index:6;background:var(--blue);color:#fff;
   border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.card .held-badge{position:absolute;bottom:21%;right:3%;z-index:6;background:rgba(90,16,16,.92);color:#ffd9a8;
+  border:1px solid #c46a4a;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.05em}
 /* キラ: 虹色プリズム箔＋斜めプリズム帯＋十字星のきらめき */
 .card{--kira-hue:0deg;--kira-op:0;--st1:96px;--st2:68px;--st3:50px;--st4:36px;
   --star-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1 L23.5 16.5 L39 20 L23.5 23.5 L20 39 L16.5 23.5 L1 20 L16.5 16.5 Z' fill='%23ffffff' fill-opacity='.95'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E");--star-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1 L23.5 16.5 L39 20 L23.5 23.5 L20 39 L16.5 23.5 L1 20 L16.5 16.5 Z' fill='%23ffd0ef' fill-opacity='.9'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E");--star-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1 L23.5 16.5 L39 20 L23.5 23.5 L20 39 L16.5 23.5 L1 20 L16.5 16.5 Z' fill='%23c4ecff' fill-opacity='.9'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E");--star-y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1 L23.5 16.5 L39 20 L23.5 23.5 L20 39 L16.5 23.5 L1 20 L16.5 16.5 Z' fill='%23fff0b3' fill-opacity='.92'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E")}
@@ -856,14 +858,16 @@ ja:{
   newOpponent:"新たな対戦相手が現れた。",
   toOpponents:"相手選択へ", rematchSame:"同じ相手と再戦",
   loseAllBody:"{name}に敗れた。賭け方「全部」により、手札5枚すべてを取られた。",
-  loseAllNote:"救済カードで立て直そう。所持が5枚以下になったら、Lv1〜3の15枚を再度引ける。",
+  loseAllNote:"相手はこの5枚を保持し、次の対戦ではそのまま手札になる。救済カードで立て直して取り返そう。所持が5枚以下になったら、Lv1〜3の15枚を再度引ける。",
   loseOneBody:"{name}に敗れた。一番強い1枚を取られた。",
-  loseOneNote:"<b>{name}</b>を失った。救済カードと戦利品で取り返そう。",
+  loseOneNote:"<b>{name}</b>を失った。相手はこのカードを保持し、次の対戦で必ず手札に入れる。勝って取り返そう。",
   drawBody:"決着はつかなかった。カードの移動はない。再戦では先手・後手が入れ替わる。",
   rematchBtn:"再戦する",
   spoilBody:"{name}に勝った。相手の手札5枚から、奪う1枚を選んでください。",
   declineSpoil:"奪わずに終わる", spoilAriaExtra:"戦利品として奪う",
   spoilGotTitle:"戦利品を手に入れた", spoilGotBody:"<b>{name}</b>を奪った。",
+  heldBadge:"奪われた", heldAriaExtra:"あなたから奪われたカード",
+  prepHeldNote:"この相手は、あなたから奪ったカードを{n}枚保持している。次の対戦では必ず手札に入るので、勝って取り返そう。",
   collectionSummary:"全200種中 {k}種を所持（合計{t}枚）。",
   notOwnedBadge:"未所持",
   collectionAriaOwned:"所持{n}枚 拡大表示", collectionAriaNotOwned:"未所持 拡大表示",
@@ -892,8 +896,8 @@ ja:{
    ・回転配置「あり／なし」：ありの場合、置くときに90度単位で回転でき、判定は回転後の辺で行う。相手も回転して配置する。回転するのは左上の数字の配置だけで、カードの絵は回らない。<br>
    ・手札「オープン／クローズ」：オープンでは相手の手札が見え、クローズでは裏向きになる。自分の手札は常に見える。<br>
    ・賭け方「1枚／全部」：移動するカードの枚数を決める。</p>
-   <p><b>戦利品</b><br>賭け方「1枚」では、勝ったら相手の手札5枚すべてから1枚を選んで奪え、負けたらこちらの一番強い1枚を取られる。「全部」では、勝者が相手の手札5枚すべてを獲得し、敗者は自分の手札5枚すべてを失う。引き分けはどちらも移動なしで、先手・後手を入れ替えて再戦できる。投了も敗北として賭け方に従う。</p>
-   <p><b>伝説のカード</b><br>金の枠を持つLv7で、A（10）を2辺に持つ全6種の特別なカード。入手経路は、救済カードの抽選で引くか、最後の相手モルガナに勝って奪うこと。モルガナの手札には伝説のカードが必ず1枚入っており、それ以外の相手は伝説のカードを持たない。</p>
+   <p><b>戦利品</b><br>賭け方「1枚」では、勝ったら相手の手札5枚すべてから1枚を選んで奪え、負けたらこちらの一番強い1枚を取られる。「全部」では、勝者が相手の手札5枚すべてを獲得し、敗者は自分の手札5枚すべてを失う。引き分けはどちらも移動なしで、先手・後手を入れ替えて再戦できる。投了も敗北として賭け方に従う。負けて奪われたカードはその相手が保持し、次に同じ相手と対戦するとき必ず相手の手札に入る（保持は最大5枚で、5枚なら手札はその5枚になる）。勝って戦利品に選べば取り返せる。選ばなかった分は相手が保持し続けるので、次回も手札に入る。</p>
+   <p><b>伝説のカード</b><br>金の枠を持つLv7で、A（10）を2辺に持つ全6種の特別なカード。入手経路は、救済カードの抽選で引くか、最後の相手モルガナに勝って奪うこと。モルガナの手札には伝説のカードが必ず1枚入っており、それ以外の相手は通常、伝説のカードを持たない（ただし、あなたから奪った伝説のカードを保持している場合は、その相手の手札に入る）。</p>
    <p><b>初期カードと再補充</b><br>初期15枚はLv1が10枚、Lv2が3枚、Lv3が2枚。所持が5枚以下まで減ったら、同じ内訳で15枚を再度引ける。</p>
    <p><b>救済カード</b><br>毎試合、自分のターンに置く前に3回まで救済カードを引ける（連続可）。救済カードにレベル上限はなく、伝説のカードを含む強いカードも引ける。引いたカードは所持に残り、手札と入れ替えてもよい。入れ替えて手札に入れたカードは、その対戦の賭け対象になる（負ければ取られる対象に含まれる）。10戦ごとにさらに救済カードを5枚引ける。対戦中にページを閉じても、再開時に同じ対戦の続きから始まる。</p>
    <p><b>相手と上限・解放</b><br>対戦相手は16人。相手の手札にはレベル合計の上限があるが、最後の4人は上限なし。こちらの編成に上限はないので、集めた強いカードを並べて勝とう。相手に勝つと次の相手が解放され、解放済みの相手とはいつでも再戦できる。</p>`,
@@ -981,14 +985,16 @@ en:{
   newOpponent:"A new opponent has appeared.",
   toOpponents:"Choose Opponent", rematchSame:"Rematch",
   loseAllBody:"You lost to {name}. With “All cards” stakes, your entire hand of 5 cards was taken.",
-  loseAllNote:"Recover with rescue cards. If your collection drops to 5 cards or fewer, you can draw a fresh set of 15 (Lv1–3).",
+  loseAllNote:"Your opponent keeps these 5 cards and will play exactly that hand next match. Recover with rescue cards and take them back. If your collection drops to 5 cards or fewer, you can draw a fresh set of 15 (Lv1–3).",
   loseOneBody:"You lost to {name}. Your strongest card was taken.",
-  loseOneNote:"You lost <b>{name}</b>. Win it back with rescue cards and spoils.",
+  loseOneNote:"You lost <b>{name}</b>. Your opponent keeps it and will always play it in your next match — win to take it back.",
   drawBody:"No decision. No cards change hands. In a rematch, the first player swaps.",
   rematchBtn:"Rematch",
   spoilBody:"You beat {name}. Choose one card to take from their hand of 5.",
   declineSpoil:"Finish Without Taking", spoilAriaExtra:"take as spoils",
   spoilGotTitle:"Spoils Claimed", spoilGotBody:"You took <b>{name}</b>.",
+  heldBadge:"Stolen", heldAriaExtra:"a card stolen from you",
+  prepHeldNote:"This opponent is holding {n} card(s) stolen from you. They will be in their hand next match — win to take them back.",
   collectionSummary:"You own {k} of 200 kinds ({t} cards total).",
   notOwnedBadge:"Not owned",
   collectionAriaOwned:"owned {n}, enlarge", collectionAriaNotOwned:"not owned, enlarge",
@@ -1017,8 +1023,8 @@ en:{
    ・Rotation “On/Off”: when on, you may rotate a card in 90-degree steps as you place it, and sides are judged after rotation. Your opponent also rotates. Only the number plaque at the top-left rotates; the artwork does not.<br>
    ・Hands “Open/Closed”: with Open, your opponent's hand is visible; with Closed, it is face down. Your own hand is always visible.<br>
    ・Stakes “One card/All cards”: how many cards change hands.</p>
-   <p><b>Spoils</b><br>With “One card” stakes, winning lets you choose one card from your opponent's whole hand of 5, and losing costs you your strongest card. With “All cards”, the winner takes the loser's entire hand of 5. A draw moves no cards, and the rematch swaps the first player. Surrendering counts as a loss under the chosen stakes.</p>
-   <p><b>Legendary cards</b><br>Six special Lv7 cards with gold frames and A (10) on two sides. Get them from rescue card draws, or by beating the final opponent, Morgana, and taking one. Morgana's hand always contains exactly one Legendary card; no other opponent has one.</p>
+   <p><b>Spoils</b><br>With “One card” stakes, winning lets you choose one card from your opponent's whole hand of 5, and losing costs you your strongest card. With “All cards”, the winner takes the loser's entire hand of 5. A draw moves no cards, and the rematch swaps the first player. Surrendering counts as a loss under the chosen stakes. Cards taken from you are kept by that opponent and will always be in their hand the next time you face them (up to 5 kept cards; if they keep 5, that is their whole hand). Win and choose one as spoils to take it back; any you don't choose stay with them and return in the next match.</p>
+   <p><b>Legendary cards</b><br>Six special Lv7 cards with gold frames and A (10) on two sides. Get them from rescue card draws, or by beating the final opponent, Morgana, and taking one. Morgana's hand always contains exactly one Legendary card; no other opponent normally has one (unless they are holding a Legendary card they took from you, in which case it will be in their hand).</p>
    <p><b>Starting cards and refills</b><br>Your starting 15 cards are 10 Lv1, 3 Lv2, and 2 Lv3. If your collection drops to 5 cards or fewer, you can draw another 15 with the same mix.</p>
    <p><b>Rescue cards</b><br>Each match, before placing a card on your turn, you may draw up to 3 rescue cards (consecutively allowed). Rescue cards have no level cap — even Legendary cards can appear. Drawn cards stay in your collection, and you may swap one into your hand; a swapped-in card becomes part of that match's stakes. Every 10 matches, you draw 5 more rescue cards. Closing the page mid-match resumes the same match when you return.</p>
    <p><b>Opponents, caps, and unlocking</b><br>There are 16 opponents. Their hands have a level-total cap, except the final four, who have no cap. Your own hand has no cap, so line up the strong cards you've collected. Beating an opponent unlocks the next one, and unlocked opponents can be rematched anytime.</p>`,
@@ -1126,7 +1132,7 @@ let storageWarned=false;
 let loadFailedNoData=false; /* 読み込み失敗時に既存IndexedDBを空データで上書きしない */
 let discardedSavedMatch=false;
 const LS_KEY="quadra-arcana-state-v1";
-function defaultState(){return {init:false,owned:{},unlocked:1,wins:0,losses:0,draws:0,matches:0,rotation:false,openHand:true,stakeAll:false,activeMatch:null,pendingResolution:null,pendingSpoils:null,savedDeck:null,cheatUsed:false,lang:null,_seq:0,_savedAt:0};}
+function defaultState(){return {init:false,owned:{},unlocked:1,wins:0,losses:0,draws:0,matches:0,rotation:false,openHand:true,stakeAll:false,activeMatch:null,pendingResolution:null,pendingSpoils:null,savedDeck:null,cheatUsed:false,lang:null,heldByOpponent:Array.from({length:16},()=>[]),_seq:0,_savedAt:0};}
 function showStorageWarning(msg){
   if(storageWarned)return; storageWarned=true;
   const el=document.getElementById("storage-warning");
@@ -1157,6 +1163,38 @@ function normSavedDeck(raw,owned){
     return used[id]<=(owned[id]||0)?id:null;
   });
 }
+/* 相手が保持している「奪われたカード」（相手ごとのID配列、最大5枚）。
+   壊れた値は捨て、5枚を超える分は強い順に5枚だけ残す。 */
+function capHeld(ids){
+  const clean=(Array.isArray(ids)?ids:[]).filter(id=>CARD_BY_ID[id]);
+  return clean.length<=5?clean:clean.slice().sort(compareCardIdStrength).slice(0,5);
+}
+function normHeldByOpponent(raw){
+  const out=Array.from({length:OPPONENTS.length},()=>[]);
+  if(Array.isArray(raw)){
+    raw.slice(0,OPPONENTS.length).forEach((ids,i)=>{out[i]=capHeld(ids);});
+  }else if(isPlainObject(raw)){
+    Object.keys(raw).forEach(k=>{
+      const i=Number(k);
+      if(Number.isInteger(i)&&i>=0&&i<OPPONENTS.length)out[i]=capHeld(raw[k]);
+    });
+  }
+  return out;
+}
+function heldOf(oppIdx){
+  if(!state)return [];
+  if(!Array.isArray(state.heldByOpponent))state.heldByOpponent=normHeldByOpponent(state.heldByOpponent);
+  return state.heldByOpponent[oppIdx]||[];
+}
+function addHeld(oppIdx,ids){
+  heldOf(oppIdx);
+  state.heldByOpponent[oppIdx]=capHeld(state.heldByOpponent[oppIdx].concat(ids));
+}
+function removeHeld(oppIdx,ids){
+  const held=heldOf(oppIdx).slice();
+  ids.forEach(id=>{const i=held.indexOf(id); if(i>=0)held.splice(i,1);});
+  state.heldByOpponent[oppIdx]=held;
+}
 function validHand(h){
   return Array.isArray(h)&&h.length===5
     &&h.every(x=>isPlainObject(x)&&CARD_BY_ID[x.id]&&typeof x.used==="boolean");
@@ -1172,6 +1210,7 @@ function validSavedMatch(a){
     if(c===null)continue;
     if(!isPlainObject(c)||!CARD_BY_ID[c.id]||(c.owner!=="p"&&c.owner!=="e"))return false;
     if(!Number.isInteger(c.rot)||c.rot<0||c.rot>3)return false;
+    if(c.held!=null&&typeof c.held!=="boolean")return false;
     if(!a.rotation&&c.rot!==0)return false;
   }
   if(!validHand(a.pHand)||!validHand(a.eHand))return false;
@@ -1235,6 +1274,7 @@ function normalizeState(raw){
   st.cheatUsed=raw.cheatUsed===true;
   st.lang=(raw.lang==="ja"||raw.lang==="en")?raw.lang:null;
   st.savedDeck=normSavedDeck(raw.savedDeck,st.owned);
+  st.heldByOpponent=normHeldByOpponent(raw.heldByOpponent);
   st._seq=normCount(raw._seq);
   st._savedAt=Number.isFinite(raw._savedAt)?Math.max(0,raw._savedAt):0;
   if(validPendingSpoils(raw.pendingSpoils)){
@@ -1455,6 +1495,7 @@ function cardHTML(id,opts={}){
     <div class="inner-frame"></div>
     ${opts.badge?`<div class="count-badge">${opts.badge}</div>`:""}
     ${opts.selBadge?`<div class="sel-badge">${opts.selBadge}</div>`:""}
+    ${opts.heldBadge?`<div class="held-badge">${opts.heldBadge}</div>`:""}
   </div>`;
 }
 
@@ -1778,6 +1819,8 @@ function openPrep(i){
   showScreen("prep");
 }
 function renderPrep(){
+  const heldN=heldOf(prepOpp).length;
+  $("prep-desc").textContent=t("prepDesc")+(heldN?" "+t("prepHeldNote",{n:heldN}):"");
   const seg=(id,on)=>{const el=$(id);el.classList.toggle("on",on);el.setAttribute("aria-pressed",on?"true":"false");};
   seg("rot-on",state.rotation); seg("rot-off",!state.rotation);
   seg("hand-open",state.openHand); seg("hand-closed",!state.openHand);
@@ -1841,38 +1884,51 @@ function persistMatch(){
   };
   saveState();
 }
-function genOpponentHand(o){
+/* 相手の手札を生成する。あなたから奪って保持しているカードは必ず含める
+   （Lv上限を超えていても優先する）。残りは目標Lv合計から保持分を差し引いて補う。
+   戻り値は {id, held} の配列で、位置から保持カードが分からないよう混ぜる。 */
+function genOpponentHand(oppIdx){
+  const o=OPPONENTS[oppIdx];
+  const held=heldOf(oppIdx).slice(0,5);
+  const hand=held.map(id=>({id,held:true}));
+  const n=5-hand.length;
+  if(n<=0)return shuffle(hand);
+  const heldLv=held.reduce((a,id)=>a+CARD_BY_ID[id].lv,0);
   if(o.gold){
-    /* モルガナだけが伝説のカードを必ず1枚持つ */
-    const golds=CARDS.filter(c=>c.frame==="gold");
-    const lv7=CARDS.filter(c=>c.lv===7&&c.frame!=="gold");
-    const hand=[golds[rand(golds.length)].id];
-    shuffle(lv7.slice()).slice(0,4).forEach(c=>hand.push(c.id));
+    /* モルガナは伝説を必ず1枚持つ（保持分に伝説があればそれで満たす）。
+       保持が5枚のときは保持カードそのままが手札になる。 */
+    const used=new Set(held);
+    if(!held.some(id=>CARD_BY_ID[id].frame==="gold")){
+      const golds=CARDS.filter(c=>c.frame==="gold"&&!used.has(c.id));
+      const g=golds[rand(golds.length)]; used.add(g.id);
+      hand.push({id:g.id,held:false});
+    }
+    const lv7=shuffle(CARDS.filter(c=>c.lv===7&&c.frame!=="gold"&&!used.has(c.id)).slice());
+    while(hand.length<5&&lv7.length)hand.push({id:lv7.pop().id,held:false});
     return shuffle(hand);
   }
-  // 目標Lv合計になるレベル構成を作る（上限 cap を明示的に守る）
+  // 残り n 枚の目標Lv合計（保持分を差し引き、上下限で丸める）
   const cap=o.cap==null?35:o.cap;
-  const target=Math.max(5,Math.min(o.target,cap,35));
-  let levels=Array(5).fill(Math.max(1,Math.floor(target/5)));
+  let target=o.target-heldLv;
+  target=Math.max(n,Math.min(target,n*7));
+  if(cap-heldLv>=n)target=Math.min(target,cap-heldLv); // 上限内に収まるなら守る
+  let levels=Array(n).fill(Math.max(1,Math.floor(target/n)));
   let diff=target-levels.reduce((a,b)=>a+b,0);
-  while(diff>0&&levels.some(l=>l<7)){const i=rand(5); if(levels[i]<7){levels[i]++;diff--;}}
-  while(diff<0&&levels.some(l=>l>1)){const i=rand(5); if(levels[i]>1){levels[i]--;diff++;}}
+  while(diff>0&&levels.some(l=>l<7)){const i=rand(n); if(levels[i]<7){levels[i]++;diff--;}}
+  while(diff<0&&levels.some(l=>l>1)){const i=rand(n); if(levels[i]>1){levels[i]--;diff++;}}
   for(let k=0;k<8;k++){ // ばらつきを付ける（合計は不変）
-    const i=rand(5),j=rand(5);
+    const i=rand(n),j=rand(n);
     if(i!==j&&levels[i]<7&&levels[j]>1){levels[i]++;levels[j]--;}
   }
-  while(levels.reduce((a,b)=>a+b,0)>cap){ // cap の最終保証
-    const i=levels.indexOf(Math.max(...levels));
-    if(levels[i]<=1)break; levels[i]--;
-  }
-  const used=new Set(), hand=[];
+  const used=new Set(held); // 保持カードと同じIDは生成側に入れない（印の混同防止）
   levels.forEach(lv=>{
-    /* モルガナ以外は伝説のカードを抽選プールから除外する */
+    /* モルガナ以外は伝説のカードを抽選プールから除外する（保持分は除く） */
     let pool=CARDS.filter(c=>c.lv===lv&&c.frame!=="gold"&&!used.has(c.id));
     if(!pool.length)pool=CARDS.filter(c=>c.lv===lv&&c.frame!=="gold");
-    const c=pool[rand(pool.length)]; used.add(c.id); hand.push(c.id);
+    const c=pool[rand(pool.length)]; used.add(c.id);
+    hand.push({id:c.id,held:false});
   });
-  return hand;
+  return shuffle(hand);
 }
 function canField(deckIds){
   const need={}; deckIds.forEach(id=>need[id]=(need[id]||0)+1);
@@ -1917,7 +1973,7 @@ function startMatch(oppIdx,playerDeck,firstOverride){
   M={
     opp:oppIdx, board:Array(9).fill(null),
     pHand:deck.map(id=>({id,used:false})),
-    eHand:genOpponentHand(o).map(id=>({id,used:false})),
+    eHand:genOpponentHand(oppIdx).map(h=>({id:h.id,used:false,held:!!h.held})),
     pDeckOrig:deck.slice(),
     first:firstOverride||(Math.random()<0.5?"p":"e"),
     drawsLeft:3, selected:-1, rot:0, over:false, busy:false, surrendered:false,
@@ -2032,7 +2088,7 @@ function renderMatch(){
     const row=Math.floor(i/3)+1, col=i%3+1;
     if(cell){
       const visualOwner=(M.flipVisual&&M.flipVisual[i])||cell.owner;
-      d.innerHTML=cardHTML(cell.id,{owner:visualOwner,rot:cell.rot,extra:cell.justPlaced?"placed":""});
+      d.innerHTML=cardHTML(cell.id,{owner:visualOwner,rot:cell.rot,extra:cell.justPlaced?"placed":"",heldBadge:cell.held?t("heldBadge"):""});
       cell.justPlaced=false;
       d.onclick=()=>openCardZoom(cell.id,{owner:cell.owner,rot:cell.rot});
       makeActivatable(d,cardLabel(cell.id,t("boardCellAria",{r:row,c:col,owner:cell.owner==="p"?t("you"):t("opponent")})),
@@ -2068,11 +2124,13 @@ function renderMatch(){
   M.eHand.forEach(h=>{
     const wrap=document.createElement("div");
     wrap.innerHTML=M.openHand
-      ? cardHTML(h.id,{owner:"e",extra:h.used?"used":""})
-      : cardBackHTML(h.used);
+      ? cardHTML(h.id,{owner:"e",extra:h.used?"used":"",heldBadge:h.held?t("heldBadge"):""})
+      : cardBackHTML(h.used); /* クローズ時は保持カードも裏面のまま漏らさない */
     const act=()=>M.openHand?openCardZoom(h.id,{owner:"e"}):openCardZoom(null,{back:true});
     wrap.onclick=act;
-    makeActivatable(wrap,M.openHand?cardLabel(h.id,t("ehandAriaExtra")):t("ehandBackAria"),act);
+    makeActivatable(wrap,M.openHand
+      ? cardLabel(h.id,(h.held?t("heldAriaExtra")+" ":"")+t("ehandAriaExtra"))
+      : t("ehandBackAria"),act);
     eh.appendChild(wrap);
   });
   /* スコアは表示中スコア（shownScore）をそのまま出す。配置・裏返しの途中経過では変えない。 */
@@ -2101,7 +2159,7 @@ function flipsFor(board,idx,id,rot,owner){
 function applyMove(idx,handIdx,owner,rot){
   const hand=owner==="p"?M.pHand:M.eHand;
   const h=hand[handIdx]; h.used=true;
-  M.board[idx]={id:h.id,owner,rot,justPlaced:true};
+  M.board[idx]={id:h.id,owner,rot,justPlaced:true,held:owner==="e"&&!!h.held};
   const flips=flipsFor(M.board,idx,h.id,rot,owner);
   M.flipVisual={};
   flips.forEach(fi=>{
@@ -2318,12 +2376,13 @@ function resolveEnd(){
       if(unlockedNew)state.unlocked++;
       if(pending.stakeAll){
         pending.eHand.forEach(h=>addCard(h.id));
+        removeHeld(pending.opp,pending.eHand.filter(h=>h.held).map(h=>h.id));
         state.pendingResolution=null;
         saveState(); renderStats();
         closeCardZoom();
         openModal(t("winTitle",{score:scoreTitle}),
           `<p>${esc(t("winAllBody",{name:oppName(o)}))}</p>
-           <div class="spoil-grid">${pending.eHand.map(h=>cardHTML(h.id,{owner:"e"})).join("")}</div>
+           <div class="spoil-grid">${pending.eHand.map(h=>cardHTML(h.id,{owner:"e",heldBadge:h.held?t("heldBadge"):""})).join("")}</div>
            ${unlockedNew?"<p>"+esc(t("newOpponent"))+"</p>":""}${bonusHTML}`,
           [{label:t("toOpponents"),primary:true,onClick:()=>renderHome()},
            {label:t("rematchSame"),onClick:()=>rematch()}]);
@@ -2348,6 +2407,7 @@ function resolveEnd(){
       if(pending.stakeAll){
         const lost=pending.pHand.map(h=>h.id);
         lost.forEach(id=>{ if(state.owned[id]>0)state.owned[id]--; if(!state.owned[id])delete state.owned[id]; });
+        addHeld(pending.opp,lost); /* 奪われた5枚は相手が保持し、再戦でそのまま手札になる */
         if(Array.isArray(state.savedDeck))state.savedDeck=sanitizeDeck(state.savedDeck);
         deck=Array.isArray(state.savedDeck)?state.savedDeck.slice():deck;
         state.pendingResolution=null;
@@ -2364,6 +2424,7 @@ function resolveEnd(){
       const taken=strongestOf(pending.pHand.map(h=>h.id));
       if(state.owned[taken]>0)state.owned[taken]--;
       if(!state.owned[taken])delete state.owned[taken];
+      addHeld(pending.opp,[taken]); /* 奪われた1枚は相手が保持し、再戦で必ず手札に入る */
       if(Array.isArray(state.savedDeck))state.savedDeck=sanitizeDeck(state.savedDeck);
       deck=Array.isArray(state.savedDeck)?state.savedDeck.slice():deck;
       state.pendingResolution=null;
@@ -2398,13 +2459,15 @@ function showSpoilModal(){
   closeCardZoom();
   openModal(t("winTitle",{score:t("scoreTitleVs",{e:pending.score.e,p:pending.score.p})}),
     `<p>${esc(t("spoilBody",{name:oppName(o)}))}</p>
-     <div class="spoil-grid">${pending.eHandIds.map((id,i)=>`<div data-spoil="${i}">${cardHTML(id,{owner:"e"})}</div>`).join("")}</div>
+     <div class="spoil-grid">${pending.eHandIds.map((id,i)=>`<div data-spoil="${i}">${cardHTML(id,{owner:"e",heldBadge:pending.eHand[i]&&pending.eHand[i].held?t("heldBadge"):""})}</div>`).join("")}</div>
      ${pending.unlockedNew?"<p>"+esc(t("newOpponent"))+"</p>":""}${bonusHTMLOf(pending.bonusIds,pending.matches)}`,
     [{label:t("declineSpoil"),onClick:()=>declineSpoil()}]);
   document.querySelectorAll("[data-spoil]").forEach(el=>{
     const i=Number(el.dataset.spoil);
     el.onclick=()=>chooseSpoil(i);
-    makeActivatable(el.querySelector(".card")||el,cardLabel(pending.eHandIds[i],t("spoilAriaExtra")),()=>chooseSpoil(i));
+    makeActivatable(el.querySelector(".card")||el,
+      cardLabel(pending.eHandIds[i],(pending.eHand[i]&&pending.eHand[i].held?t("heldAriaExtra")+" ":"")+t("spoilAriaExtra")),
+      ()=>chooseSpoil(i));
   });
 }
 function chooseSpoil(i){
@@ -2413,7 +2476,9 @@ function chooseSpoil(i){
   const id=pending.eHandIds[i];
   const bonusHTML=bonusHTMLOf(pending.bonusIds,pending.matches);
   state.pendingSpoils=null; /* 先に確定・保存して二重取得を防ぐ */
-  addCard(id); saveState(); renderStats();
+  addCard(id);
+  if(pending.eHand[i]&&pending.eHand[i].held)removeHeld(pending.opp,[id]); /* 取り返した分だけ保持から外す。選ばなかった保持分は相手が持ち続ける */
+  saveState(); renderStats();
   openModal(t("spoilGotTitle"),
     `<div class="drawn-wrap"><div>${cardHTML(id,{})}</div>
      <div style="max-width:280px">${t("spoilGotBody",{name:esc(cardFullName(CARD_BY_ID[id]))})}</div></div>${bonusHTML}`,
